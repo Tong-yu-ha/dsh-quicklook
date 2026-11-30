@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon-180.png" width="88" alt="dsh-quicklook"></p>
+
 # dsh-quicklook
 
 **Show me what you see.**
