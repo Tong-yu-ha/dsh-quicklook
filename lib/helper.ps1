@@ -192,6 +192,12 @@ function Write-Shot([IntPtr]$hwnd, [string]$tag) {
     }
 
     $bytes = (Get-Item $img).Length
+    # Oversized frames get rejected downstream; retry at a lower quality.
+    if ($bytes -gt 300KB) {
+        Log "frame $([math]::Round($bytes/1KB))KB too large, retrying at quality 60"
+        $res2 = if ($Mode -eq 'screen') { [QLWin]::CaptureScreen($img, $MaxWidth, [long]60) } else { [QLWin]::Capture($hwnd, $img, $MaxWidth, [long]60) }
+        if ($res2 -like 'ok*') { $bytes = (Get-Item $img).Length }
+    }
     $meta = [ordered]@{
         file      = "shot-$stamp.jpg"
         title     = $title
