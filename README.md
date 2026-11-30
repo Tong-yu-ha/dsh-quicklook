@@ -73,7 +73,7 @@ Defaults live in `DEFAULTS` inside `lib/index.js` and can be overridden from the
 | Key | Default | Meaning |
 |---|---|---|
 | `hotkey` | `Ctrl+Shift+Q` | Global hotkey: `Ctrl/Alt/Shift/Win + letter/digit/F1-F12` |
-| `presetQuestion` | auto | Omitted = pick a question that fits the window (GitHub, an error, a document, a terminal each get their own asks, never the same twice in a row); a fixed string = always that one; several separated by `\|` = pick at random; empty string = send the image with no question. Placeholders `{title}` `{process}` work |
+| `presetQuestion` | `帮我看看这张图` | One plain sentence, no scene guessing. Replace it with your own wording, separate several with `\|` to rotate, or set it to an empty string to send the image alone |
 | `includeProcess` | `true` | Attach process name, pid and path |
 | `activateWindow` | `true` | Bring DSH to the front after sending |
 | `pollMs` | `800` | How often to look for a new screenshot |

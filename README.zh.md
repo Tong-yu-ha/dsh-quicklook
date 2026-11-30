@@ -73,7 +73,7 @@ dsh plugin --profile <你的 profile> add https://github.com/yudhe/dsh-quicklook
 | 键 | 默认 | 说明 |
 |---|---|---|
 | `hotkey` | `Ctrl+Shift+Q` | 全局热键，支持 `Ctrl/Alt/Shift/Win + 字母/数字/F1-F12` |
-| `presetQuestion` | 自动 | 不写＝按窗口场景自动挑一句（GitHub、报错、文档、终端各有各的问法，每张不重样）；写成一段固定文字＝每张都用这句；用 `竖线` 分隔多句＝每次随机挑；写成空字符串＝只发图不发问句。可用占位符 `{title}` `{process}` |
+| `presetQuestion` | `帮我看看这张图` | 只发一句实话，不猜场景。改成你自己的话即可；用 `竖线` 分隔多句可轮换；写成空字符串＝只发图不发问句 |
 | `includeProcess` | `true` | 是否带上进程名、pid、路径 |
 | `activateWindow` | `true` | 发完消息是否把 DSH 拉到前台 |
 | `pollMs` | `800` | 检查新截图的时间间隔 |
