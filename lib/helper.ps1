@@ -22,6 +22,14 @@ function Log([string]$msg) {
     Add-Content -Path $LogFile -Value $line -Encoding UTF8
 }
 
+# Single-instance guard: a leftover helper from a previous DSH run would steal
+# RegisterHotKey from the new one. Wait on a named mutex and bail out if taken.
+$script:mutex = New-Object System.Threading.Mutex($false, 'Global\dsh-quicklook-helper')
+if (-not $script:mutex.WaitOne(0)) {
+    Log "another helper instance already holds the hotkey, exiting"
+    exit 0
+}
+
 Add-Type -ReferencedAssemblies 'System.Drawing','System.Windows.Forms' -TypeDefinition @'
 using System;
 using System.Drawing;

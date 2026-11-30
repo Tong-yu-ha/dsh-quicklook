@@ -8,6 +8,8 @@ Press `Ctrl+Shift+Q` and the window you're looking at lands in the conversation 
 
 ---
 
+![Same task, five steps down to two](assets/demo-compare.png)
+
 ## The problem
 
 Showing the AI your screen currently takes five steps:
