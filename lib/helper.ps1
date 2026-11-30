@@ -6,6 +6,7 @@ param(
     [string]$OutDir = "$env:LOCALAPPDATA\dsh-quicklook\shots",
     [string]$LogFile = "$env:LOCALAPPDATA\dsh-quicklook\helper.log",
     [string]$Hotkey = "Ctrl+Shift+Q",
+    [string]$Mode = "screen",
     [int]$MaxWidth = 1600,
     [int]$Quality = 80,
     [switch]$TestOnce
@@ -84,6 +85,29 @@ public class QLWin {
         if (IsIconic(h)) ShowWindow(h, 9);
     }
 
+    public static string CaptureScreen(string path, int maxW, long quality) {
+        System.Drawing.Rectangle b = System.Windows.Forms.SystemInformation.VirtualScreen;
+        if (b.Width <= 0 || b.Height <= 0) return "bad virtual screen";
+        using (Bitmap src = new Bitmap(b.Width, b.Height))
+        using (Graphics g = Graphics.FromImage(src)) {
+            g.CopyFromScreen(b.Left, b.Top, 0, 0, new Size(b.Width, b.Height), CopyPixelOperation.SourceCopy);
+            Bitmap dst = src;
+            if (b.Width > maxW) {
+                int nh = (int)((double)b.Height * maxW / b.Width);
+                dst = new Bitmap(src, new Size(maxW, nh));
+            }
+            ImageCodecInfo jpg = null;
+            foreach (ImageCodecInfo c in ImageCodecInfo.GetImageEncoders())
+                if (c.FormatID == ImageFormat.Jpeg.Guid) jpg = c;
+            EncoderParameters ep = new EncoderParameters(1);
+            ep.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, quality);
+            dst.Save(path, jpg, ep);
+            ep.Dispose();
+            if (!object.ReferenceEquals(dst, src)) dst.Dispose();
+        }
+        return "ok " + b.Width + "x" + b.Height;
+    }
+
     public static string Capture(IntPtr h, string path, int maxW, long quality) {
         Restore(h);
         System.Threading.Thread.Sleep(120);
@@ -151,7 +175,11 @@ function Write-Shot([IntPtr]$hwnd, [string]$tag) {
 
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
     $img = Join-Path $OutDir ("shot-$stamp.jpg")
-    $res = [QLWin]::Capture($hwnd, $img, $MaxWidth, [long]$Quality)
+    if ($Mode -eq 'screen') {
+        $res = [QLWin]::CaptureScreen($img, $MaxWidth, [long]$Quality)
+    } else {
+        $res = [QLWin]::Capture($hwnd, $img, $MaxWidth, [long]$Quality)
+    }
     if ($res -notlike 'ok*') {
         Log "capture failed: $res (hwnd=$hwnd)"
         return $null
