@@ -1,0 +1,53 @@
+{
+  "name": "dsh-quicklook",
+  "version": "0.1.0",
+  "description": "Press one hotkey to show the AI what you're looking at: grabs the foreground window with its title and process name, drops it into the conversation. No screenshot files, no drag-and-drop.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "screenshot",
+    "screen-capture",
+    "vision",
+    "quicklook",
+    "hotkey"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/桐玉河/dsh-quicklook.git"
+  },
+  "bugs": {
+    "url": "https://github.com/桐玉河/dsh-quicklook/issues"
+  },
+  "homepage": "https://github.com/桐玉河/dsh-quicklook#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "os": [
+    "win32"
+  ]
+}
