@@ -22,13 +22,24 @@ function Log([string]$msg) {
     Add-Content -Path $LogFile -Value $line -Encoding UTF8
 }
 
-# Single-instance guard: a leftover helper from a previous DSH run would steal
-# RegisterHotKey from the new one. Wait on a named mutex and bail out if taken.
+# Single-instance guard, two layers:
+# 1) a named mutex (fast path)
+# 2) a process scan for another helper.ps1 (the mutex can be dropped when the
+#    script-scope variable gets collected, observed on 2026-11-30).
 $script:mutex = New-Object System.Threading.Mutex($false, 'Global\dsh-quicklook-helper')
 if (-not $script:mutex.WaitOne(0)) {
     Log "another helper instance already holds the hotkey, exiting"
     exit 0
 }
+
+try {
+    $others = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -and $_.CommandLine -match '-File\s+\S*helper\.ps1' -and $_.ProcessId -ne $PID }
+    if ($others) {
+        Log "another helper process already running (pid $($others[0].ProcessId)), exiting"
+        exit 0
+    }
+} catch { }
 
 Add-Type -ReferencedAssemblies 'System.Drawing','System.Windows.Forms' -TypeDefinition @'
 using System;
