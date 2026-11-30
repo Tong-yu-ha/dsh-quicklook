@@ -7,12 +7,14 @@
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
+    "./client": "./lib/client.js",
     "./package.json": "./package.json"
   },
   "files": [
     "lib",
     "cordis.patch.yml",
     "icon.svg",
+    "assets",
     "README.md",
     "README.zh.md",
     "LICENSE"
@@ -29,12 +31,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/桐玉河/dsh-quicklook.git"
+    "url": "git+https://github.com/Tong-yu-ha/dsh-quicklook.git"
   },
   "bugs": {
-    "url": "https://github.com/桐玉河/dsh-quicklook/issues"
+    "url": "https://github.com/Tong-yu-ha/dsh-quicklook/issues"
   },
-  "homepage": "https://github.com/桐玉河/dsh-quicklook#readme",
+  "homepage": "https://github.com/Tong-yu-ha/dsh-quicklook#readme",
   "publishConfig": {
     "access": "public"
   },
@@ -42,6 +44,10 @@
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
     }
   },
   "engines": {
