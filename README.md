@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon-512.png" width="160" alt="dsh-quicklook"></p>
+<p align="center"><img src="assets/icon-1024.png" width="240" alt="dsh-quicklook"></p>
 
 # dsh-quicklook
 
