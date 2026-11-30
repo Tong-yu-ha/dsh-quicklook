@@ -1,6 +1,6 @@
 {
   "name": "dsh-quicklook",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Press one hotkey to show the AI what you're looking at: grabs the foreground window with its title and process name, drops it into the conversation. No screenshot files, no drag-and-drop.",
   "license": "MIT",
   "type": "module",
