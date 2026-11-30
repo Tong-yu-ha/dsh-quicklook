@@ -63,6 +63,7 @@ public class QLWin {
     [DllImport("user32.dll")] public static extern bool TranslateMessage(ref MSG m);
     [DllImport("user32.dll")] public static extern IntPtr DispatchMessage(ref MSG m);
     [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int cmd);
+    [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
 
     public static bool WaitForHotkey(int id) {
@@ -137,6 +138,11 @@ public class QLWin {
     }
 }
 '@
+
+# Without this the process is DPI-virtualized: VirtualScreen reports logical
+# pixels while CopyFromScreen reads physical pixels, so a scaled display only
+# captures the top-left corner.
+[void][QLWin]::SetProcessDPIAware()
 
 function Parse-Hotkey([string]$spec) {
     $mods = 0
