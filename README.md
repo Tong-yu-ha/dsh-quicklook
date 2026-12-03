@@ -48,14 +48,10 @@ So the model doesn't see "an image" — it sees "you're editing this file, on th
 ## Install
 
 ```sh
-dsh plugin --profile <your-profile> add github:yudhe/dsh-quicklook
+dsh plugin --profile <your-profile> add github:Tong-yu-ha/dsh-quicklook
 ```
 
-Or the prebuilt release:
-
-```sh
-dsh plugin --profile <your-profile> add https://github.com/yudhe/dsh-quicklook/releases/download/v0.1.0/dsh-quicklook-0.1.0.tgz
-```
+Or download the prebuilt package from [Releases](https://github.com/Tong-yu-ha/dsh-quicklook/releases/latest).
 
 Restart DSH afterwards. The plugin spawns a small background helper that listens for the hotkey.
 

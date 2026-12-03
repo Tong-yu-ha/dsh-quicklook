@@ -48,14 +48,10 @@ Ctrl+Shift+Q → 打字
 ## 安装
 
 ```sh
-dsh plugin --profile <你的 profile> add github:yudhe/dsh-quicklook
+dsh plugin --profile <你的 profile> add github:Tong-yu-ha/dsh-quicklook
 ```
 
-或者从 Release 下载预构建包：
-
-```sh
-dsh plugin --profile <你的 profile> add https://github.com/yudhe/dsh-quicklook/releases/download/v0.1.0/dsh-quicklook-0.1.0.tgz
-```
+或者从 [Releases](https://github.com/Tong-yu-ha/dsh-quicklook/releases/latest) 下载预构建包。
 
 装完重启 DSH，插件会自动拉起一个后台小进程（helper）监听热键。
 
