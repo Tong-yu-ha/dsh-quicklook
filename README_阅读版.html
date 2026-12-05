@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="md-reader">
+<title>dsh-quicklook</title>
+<style>
+:root{
+  --bg:#f7f5f0; --fg:#1e1c19; --mut:#8a8377; --line:#ddd7cb; --acc:#8a5a2b;
+  --side:#efece4; --card:#fffdf8; --code:#efeae0;
+}
+html[data-theme="sepia"]{ --bg:#f2e7d5; --fg:#3b2f22; --mut:#91795c; --line:#dcc9ac; --acc:#96622f; --side:#eadfc8; --card:#f8efdd; --code:#e9dcc6; }
+html[data-theme="dark"]{ --bg:#16181c; --fg:#c9c6bf; --mut:#7b7f88; --line:#2c3037; --acc:#c99a5b; --side:#1b1e23; --card:#1e2126; --code:#242830; }
+html[data-theme="mid"]{ --bg:#c7c9bd; --fg:#24261f; --mut:#5f6259; --line:#a9ab9e; --acc:#6d5b31; --side:#b9bbaf; --card:#cfd1c6; --code:#bfc1b5; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif;
+  font-size:var(--fs,19px); line-height:var(--lh,1.95); -webkit-font-smoothing:antialiased;}
+body.sans{font-family:"Source Han Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:99;transition:width .1s}
+#top{position:fixed;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:10px;
+  padding:0 14px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);z-index:90;font-family:"Microsoft YaHei",system-ui,sans-serif;font-size:13px}
+#top .ttl{font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+#top .cur{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#top .pc{color:var(--mut);font-variant-numeric:tabular-nums}
+button{font:inherit;font-size:12px;color:var(--fg);background:var(--card);border:1px solid var(--line);
+  border-radius:8px;padding:5px 9px;cursor:pointer;line-height:1.2}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#wrap{display:flex;align-items:flex-start}
+#side{position:sticky;top:52px;height:calc(100vh - 52px);width:308px;flex:0 0 308px;overflow-y:auto;
+  background:var(--side);border-right:1px solid var(--line);padding:14px 6px 60px 16px;
+  font-family:"Microsoft YaHei",system-ui,sans-serif;font-size:13px;line-height:1.6}
+#side.hide{display:none}
+#side input{width:calc(100% - 10px);padding:7px 9px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--fg);font-size:13px;margin-bottom:8px;outline:none}
+#side input:focus{border-color:var(--acc)}
+#side .hint{color:var(--mut);font-size:11px;padding:0 4px 6px}
+#side a{display:block;color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:6px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#side a:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+#side a.part{margin-top:12px;font-weight:700;font-size:13.5px;color:var(--acc);white-space:normal}
+#side a.ch{padding-left:16px;color:var(--mut)}
+#side a.cur{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--fg);font-weight:600}
+body.nosections #side a.ch{display:none}
+main{flex:1;min-width:0;padding:74px 24px 160px}
+#doc{max-width:var(--wd,760px);margin:0 auto}
+h1{font-size:1.62em;line-height:1.45;margin:2.2em 0 .7em;padding-bottom:.35em;border-bottom:2px solid var(--acc);
+  scroll-margin-top:70px;font-weight:700}
+h2{font-size:1.22em;line-height:1.5;margin:1.9em 0 .6em;padding-left:.55em;border-left:4px solid var(--acc);
+  scroll-margin-top:70px;font-weight:700}
+h3{font-size:1.06em;margin:1.5em 0 .5em;color:var(--acc);scroll-margin-top:70px}
+p{margin:1em 0;text-align:justify;text-justify:inter-ideograph}
+p.sub{font-weight:700;margin-top:1.4em;color:color-mix(in srgb,var(--fg) 82%,var(--acc))}
+strong{font-weight:700}
+hr{border:0;height:1px;background:var(--line);margin:2.2em 0}
+blockquote{margin:1.2em 0;padding:.6em 1em;border-left:3px solid var(--line);
+  background:var(--card);color:color-mix(in srgb,var(--fg) 82%,transparent);border-radius:0 8px 8px 0}
+ul,ol{padding-left:1.6em}
+li{margin:.35em 0}
+code{background:var(--code);padding:.12em .38em;border-radius:4px;font-size:.9em;
+  font-family:Consolas,"Courier New",monospace}
+.tablewrap{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;width:100%;font-size:.9em;line-height:1.6}
+th,td{border:1px solid var(--line);padding:.45em .6em;vertical-align:top}
+th{background:var(--card);font-weight:700}
+a{color:var(--acc)}
+#nav{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;z-index:95}
+#nav button{background:color-mix(in srgb,var(--card) 92%,transparent);box-shadow:0 2px 10px rgba(0,0,0,.14);
+  padding:8px 12px;font-size:13px;border-radius:10px}
+#tool{position:fixed;right:18px;top:62px;display:flex;flex-direction:column;gap:6px;z-index:95;
+  background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);border-radius:12px;
+  padding:8px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+#tool.hide{display:none}
+#tool .row{display:flex;gap:4px;align-items:center}
+#tool .lab{font-size:11px;color:var(--mut);width:26px;font-family:"Microsoft YaHei",sans-serif}
+#tool button{min-width:32px;text-align:center}
+#resume{display:none;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:96;gap:8px;
+  align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:8px 10px;box-shadow:0 6px 24px rgba(0,0,0,.16);font-size:13px;
+  font-family:"Microsoft YaHei",system-ui,sans-serif}
+@media (max-width:900px){
+  #side{position:fixed;top:52px;left:0;bottom:0;height:auto;z-index:88;box-shadow:2px 0 20px rgba(0,0,0,.18)}
+  #side{width:82vw;flex:0 0 82vw}
+  main{padding:70px 16px 140px}
+  #top .ttl{max-width:40vw}
+  #tool{top:auto;bottom:70px;right:12px}
+}
+@media print{
+  #top,#side,#nav,#tool,#bar,#resume{display:none!important}
+  main{padding:0}
+  body{font-size:11pt}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="top">
+  <button id="side-btn" title="显示/隐藏目录">目录</button>
+  <span class="ttl">dsh-quicklook</span>
+  <span class="cur" id="cur"></span>
+  <span class="pc" id="pc">0%</span>
+  <button id="tool-btn" title="排版设置">Aa</button>
+</div>
+<div id="wrap">
+  <nav id="side"></nav>
+  <main><div id="doc">
+<p>&lt;p align="center"&gt;&lt;img src="assets/icon-1024.png" width="240" alt="dsh-quicklook"&gt;&lt;/p&gt;</p>
+<h1 id="h1">dsh-quicklook</h1>
+<p class="sub"><strong>Show me what you see.</strong></p>
+<p>Press <code>Ctrl+Shift+Q</code> and the window you're looking at lands in the conversation — title, process name and file path included. No screenshot files, no drag-and-drop. DSH jumps to the front, you just ask.</p>
+<blockquote>A Windows plugin for DeepSeek Harness. Runs with normal user rights, never triggers UAC.</blockquote>
+<hr>
+<p><img alt="Same task, five steps down to two" src="assets/demo-compare.png"></p>
+<h2 id="h2">The problem</h2>
+<p>Showing the AI your screen currently takes five steps:</p>
+<p>``<code> Win+Shift+S → drag a region → switch back to DSH → Ctrl+V → type </code>``</p>
+<p>Five steps, and it breaks your train of thought.</p>
+<p>With this plugin:</p>
+<p>``<code> Ctrl+Shift+Q → type </code>``</p>
+<p class="sub"><strong>Two steps.</strong></p>
+<h2 id="h3">More than a screenshot</h2>
+<p>Along with the pixels, the plugin captures the context:</p>
+<p>``` [screenshot] Window: SolidWorks - bracket-assembly.SLDASM Process: SLDWORKS.exe  pid 12345 Path: D:\design\bracket-assembly.SLDASM</p>
+<hr>
+<p>What looks wrong in this dialog? ```</p>
+<p>So the model doesn't see "an image" — it sees "you're editing this file, on this screen". No screenshot tool can give you that.</p>
+<h2 id="h4">Install</h2>
+<p>``<code>sh dsh plugin --profile &lt;your-profile&gt; add github:yudhe/dsh-quicklook </code>``</p>
+<p>Or the prebuilt release:</p>
+<p>``<code>sh dsh plugin --profile &lt;your-profile&gt; add https://github.com/yudhe/dsh-quicklook/releases/download/v0.1.0/dsh-quicklook-0.1.0.tgz </code>``</p>
+<p>Restart DSH afterwards. The plugin spawns a small background helper that listens for the hotkey.</p>
+<h2 id="h5">Usage</h2>
+<ol><li>Stay in whatever app you were in (SolidWorks, a settings page, an error dialog, a browser)</li><li>Press <code>Ctrl+Shift+Q</code></li><li>DSH comes to the front with the screenshot, window info and a preset question in the composer</li><li>Hit enter — or rewrite the question</li></ol>
+<h2 id="h6">Configuration</h2>
+<p>Defaults live in <code>DEFAULTS</code> inside <code>lib/index.js</code> and can be overridden from the plugin config panel:</p>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>hotkey</code></td><td><code>Ctrl+Shift+Q</code></td><td>Global hotkey: <code>Ctrl/Alt/Shift/Win + letter/digit/F1-F12</code></td></tr><tr><td><code>presetQuestion</code></td><td><code>帮我看看这张图</code></td><td>One plain sentence, no scene guessing. Replace it with your own wording, separate several with `\</td><td>` to rotate, or set it to an empty string to send the image alone</td></tr><tr><td><code>includeProcess</code></td><td><code>true</code></td><td>Attach process name, pid and path</td></tr><tr><td><code>activateWindow</code></td><td><code>true</code></td><td>Bring DSH to the front after sending</td></tr><tr><td><code>pollMs</code></td><td><code>800</code></td><td>How often to look for a new screenshot</td></tr></tbody></table></div>
+<h2 id="h7">Privacy</h2>
+<ul><li>Captures <strong>one frame at the moment you press the hotkey</strong>. No continuous recording, ever.</li><li>The JPEG is written locally to <code>%LOCALAPPDATA%\dsh-quicklook\shots\</code> and overwritten next time.</li><li>It travels through DSH's own attachment pipeline — identical to you uploading an image by hand.</li><li>No telemetry, no account, no remote service.</li></ul>
+<h2 id="h8">How it works</h2>
+<p>``<code> hotkey pressed └─ helper (resident PowerShell, normal rights) ├─ RegisterHotKey ├─ GetForegroundWindow ├─ CopyFromScreen → resize to 1600px long edge → JPEG 80 └─ writes shot.jpg + shot.json └─ plugin host side ├─ notices the new shot → ctx.attachments.admitPromptContent() ├─ session.append('user/message', ..., { surfaceOp: 'append' }) └─ activates the DSH window </code>``</p>
+<p>Why a separate helper? Because the hotkey must work while <strong>DSH is not the foreground app</strong>, and DSH's own process never sees background keystrokes.</p>
+<h2 id="h9">Limitations</h2>
+<ul><li><strong>Windows only</strong> (Win32 <code>RegisterHotKey</code> / <code>CopyFromScreen</code>)</li><li>DRM-protected video (Netflix etc.) captures as black — OS-level protection</li><li>The lock screen and UAC prompts are unreachable — secure desktop</li><li>A few GPU-rendered windows may capture black (we copy the foreground region, which works for most)</li><li>If another app owns the hotkey, registration fails and the helper log says so</li></ul>
+<p>Logs: <code>%LOCALAPPDATA%\dsh-quicklook\helper.log</code> and <code>plugin.log</code></p>
+<h2 id="h10">License</h2>
+<p>MIT</p>
+  </div></main>
+</div>
+<div id="tool" class="hide">
+  <div class="row"><span class="lab">字号</span><button id="fs-">A-</button><button id="fs+">A+</button></div>
+  <div class="row"><span class="lab">行距</span><button id="lh1">窄</button><button id="lh2">中</button><button id="lh3">宽</button></div>
+  <div class="row"><span class="lab">栏宽</span><button id="w1">窄</button><button id="w2">中</button><button id="w3">宽</button></div>
+  <div class="row"><span class="lab">字体</span><button id="sans">宋/黑</button><button id="theme">日间</button></div>
+  <div class="row"><span class="lab">目录</span><button id="sections">只看章</button></div>
+</div>
+<div id="nav">
+  <button id="prev" title="Alt+←">上一节</button>
+  <button id="next" title="Alt+→">下一节</button>
+  <button id="top-btn" title="回到开头">回到开头</button>
+</div>
+<div id="resume"><span>上次读到  处</span>
+  <button id="resume-go">继续</button><button id="resume-no">从头</button></div>
+<script>
+(function(){
+  var KEY='mdreader:'+location.pathname;
+  var root=document.documentElement;
+  var st={fs:19,lh:1.95,wd:760,th:'light',sans:0,side:1,sections:1};
+  try{ var s=JSON.parse(localStorage.getItem(KEY+':cfg')||'{}'); for(var k in s) if(k in st) st[k]=s[k]; }catch(e){}
+  var THEME_NAME={light:'日间',sepia:'羊皮纸',mid:'护眼灰',dark:'夜间'};
+  function apply(){
+    root.style.setProperty('--fs',st.fs+'px');
+    root.style.setProperty('--lh',st.lh);
+    root.style.setProperty('--wd',st.wd+'px');
+    root.setAttribute('data-theme',st.th);
+    document.body.classList.toggle('sans',!!st.sans);
+    document.body.classList.toggle('nosections',!st.sections);
+    document.getElementById('side').classList.toggle('hide',!st.side);
+    document.getElementById('sections').textContent = st.sections?'只看章':'全部目录';
+    document.getElementById('theme').textContent = THEME_NAME[st.th]||'日间';
+    try{ localStorage.setItem(KEY+':cfg',JSON.stringify(st)); }catch(e){}
+  }
+
+  var doc=document.getElementById('doc'), side=document.getElementById('side');
+  var list=document.createElement('div'), frag=document.createDocumentFragment();
+  var hs=doc.querySelectorAll('h1,h2'), links=[], cur=null;
+  Array.prototype.forEach.call(hs,function(h){
+    var a=document.createElement('a');
+    a.href='#'+h.id; a.textContent=h.textContent;
+    a.className = h.tagName==='H1' ? 'part' : 'ch';
+    a.dataset.id=h.id;
+    frag.appendChild(a); links.push(a);
+  });
+  list.appendChild(frag); side.appendChild(list);
+
+  var search=document.createElement('input');
+  search.placeholder='搜章节标题';
+  var hint=document.createElement('div');
+  hint.className='hint'; hint.textContent='正文关键词用 Ctrl+F';
+  side.insertBefore(hint, side.firstChild);
+  side.insertBefore(search, side.firstChild);
+  search.addEventListener('input',function(){
+    var q=this.value.trim();
+    links.forEach(function(a){ a.style.display=(!q||a.textContent.indexOf(q)>=0)?'':'none'; });
+  });
+
+  var bar=document.getElementById('bar'), pc=document.getElementById('pc'), curt=document.getElementById('cur');
+  var saveT=0;
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    var p=h>0?Math.min(100,Math.max(0,window.scrollY/h*100)):0;
+    bar.style.width=p.toFixed(2)+'%'; pc.textContent=p.toFixed(1)+'%';
+    var best=null;
+    for(var i=0;i<hs.length;i++){
+      if(hs[i].getBoundingClientRect().top<window.innerHeight*0.42) best=hs[i]; else break;
+    }
+    if(best && best.id!==cur){
+      cur=best.id;
+      links.forEach(function(a){ a.classList.toggle('cur',a.dataset.id===cur); });
+      var act=side.querySelector('a.cur');
+      if(act && act.scrollIntoView) act.scrollIntoView({block:'nearest'});
+      curt.textContent=best.textContent;
+    }
+    if(!saveT) saveT=setTimeout(function(){ saveT=0;
+      try{ localStorage.setItem(KEY+':pos',String(window.scrollY)); }catch(e){} },600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+
+  function jump(dir){
+    var target=null, k;
+    if(dir>0){
+      for(k=0;k<hs.length;k++){ if(hs[k].getBoundingClientRect().top>60){ target=hs[k]; break; } }
+    }else{
+      var prevs=[];
+      for(k=0;k<hs.length;k++) if(hs[k].getBoundingClientRect().top>-50) prevs.push(hs[k]);
+      target = prevs.length>1 ? prevs[prevs.length-2] : (hs[0]||null);
+    }
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.getElementById('prev').onclick=function(){jump(-1)};
+  document.getElementById('next').onclick=function(){jump(1)};
+  document.getElementById('top-btn').onclick=function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+  function setSize(d){ st.fs=Math.min(30,Math.max(15,st.fs+d)); apply(); }
+  document.getElementById('fs+').onclick=function(){setSize(1)};
+  document.getElementById('fs-').onclick=function(){setSize(-1)};
+  document.getElementById('lh1').onclick=function(){st.lh=1.7;apply()};
+  document.getElementById('lh2').onclick=function(){st.lh=1.95;apply()};
+  document.getElementById('lh3').onclick=function(){st.lh=2.3;apply()};
+  document.getElementById('w1').onclick=function(){st.wd=660;apply()};
+  document.getElementById('w2').onclick=function(){st.wd=760;apply()};
+  document.getElementById('w3').onclick=function(){st.wd=920;apply()};
+  document.getElementById('sans').onclick=function(){st.sans=st.sans?0:1;apply()};
+  document.getElementById('sections').onclick=function(){st.sections=st.sections?0:1;apply()};
+  var ths=['light','sepia','mid','dark'];
+  document.getElementById('theme').onclick=function(){ st.th=ths[(ths.indexOf(st.th)+1)%ths.length]; apply(); };
+  document.getElementById('side-btn').onclick=function(){st.side=st.side?0:1;apply()};
+  document.getElementById('tool-btn').onclick=function(){document.getElementById('tool').classList.toggle('hide')};
+
+  document.addEventListener('keydown',function(e){
+    if(e.target.tagName==='INPUT') return;
+    if(e.key==='ArrowRight'&&e.altKey){jump(1);e.preventDefault()}
+    else if(e.key==='ArrowLeft'&&e.altKey){jump(-1);e.preventDefault()}
+    else if(e.key==='='&&e.ctrlKey){setSize(1);e.preventDefault()}
+    else if(e.key==='-'&&e.ctrlKey){setSize(-1);e.preventDefault()}
+  });
+  search.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){this.value='';this.dispatchEvent(new Event('input'));this.blur();}
+  });
+
+  apply();
+  var pos=0; try{ pos=parseInt(localStorage.getItem(KEY+':pos')||'0',10)||0; }catch(e){}
+  window.addEventListener('load',function(){
+    if(pos>200 && location.hash===''){
+      var box=document.getElementById('resume');
+      box.style.display='flex';
+      document.getElementById('resume-go').onclick=function(){ window.scrollTo({top:pos}); box.style.display='none'; };
+      document.getElementById('resume-no').onclick=function(){ box.style.display='none';
+        try{localStorage.setItem(KEY+':pos','0')}catch(e){} };
+    }
+    onScroll();
+  });
+})();
+</script>
+</body>
+</html>
